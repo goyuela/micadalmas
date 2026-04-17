@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mica Dal Mas — Product Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #FAF6EE;
+  --paper:    #F0ECE1;
+  --black:    #0E0D0B;
+  --white:    #FFFFFF;
+  --purple:   #9C77D2;
+  --lime:     #D7F773;
+  --orange:   #EE912D;
+  --text:     #0E0D0B;
+  --muted:    #6B6966;
+  --faint:    #A8A5A0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.3rem 2rem;
+  border-bottom: 2px solid var(--black);
+}
+.logo-wrap {
+  display: flex; align-items: center; gap: 1rem;
+}
+.logo {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.logo-dot {
+  display: inline-block; width: 14px; height: 14px;
+  background: var(--purple); border-radius: 50%;
+}
+.role-pill {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--black);
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.88rem; font-weight: 500; letter-spacing: -0.005em;
+  color: var(--black); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--purple); }
+.nav-cta {
+  background: var(--black); color: var(--lime) !important;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 600 !important;
+  transition: background 0.2s, transform 0.2s;
+}
+.nav-cta:hover {
+  background: var(--purple); color: var(--white) !important;
+  transform: translateY(-2px);
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: calc(100svh - 80px);
+  padding: 3rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8.5vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--black);
+  margin-bottom: 0;
+  text-transform: none;
+}
+.hero h1 .word-block {
+  display: inline-block;
+  background: var(--lime);
+  padding: 0 0.2em;
+  margin: 0 0.05em;
+  border-radius: 8px;
+  transform: rotate(-1deg);
+}
+.hero h1 .word-purple {
+  background: var(--purple);
+  color: var(--black);
+  display: inline-block;
+  padding: 0 0.2em;
+  border-radius: 8px;
+  transform: rotate(1deg);
+}
+.hero h1 .sparkle {
+  display: inline-block;
+  color: var(--purple);
+  transform: rotate(-10deg) translateY(-0.1em);
+  margin-left: 0.1em;
+}
+
+/* HERO BOTTOM */
+.hero-bottom {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--black);
+}
+.hero-bio {
+  font-size: 1.1rem;
+  line-height: 1.55;
+  color: var(--black);
+  max-width: 720px;
+  font-weight: 400;
+}
+.hero-bio strong {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  background: var(--lime);
+  padding: 0 0.3em;
+  border-radius: 4px;
+}
+
+/* ── SECTION ── */
+.section {
+  padding: 5rem 2rem 4rem;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.section-head {
+  margin-bottom: 3rem;
+}
+.section-head h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--black);
+}
+.section-head h2 .word-lime {
+  background: var(--lime);
+  padding: 0 0.2em;
+  border-radius: 10px;
+  display: inline-block;
+  transform: rotate(-1.5deg);
+}
+
+/* ── PROJECTS ── */
+.projects {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.project {
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 0.55fr 1fr;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  position: relative;
+}
+.project.visible { opacity: 1; transform: translateY(0); }
+
+/* Each project gets different accent color */
+.project:nth-child(1) .project-visual { background: var(--purple); }
+.project:nth-child(2) .project-visual { background: var(--lime); }
+.project:nth-child(3) .project-visual { background: var(--orange); }
+
+/* Light text + lines on purple (#1) and orange (#3) project backgrounds.
+   Tags get inverted: white bg, black text.
+   Lime (#2) keeps the default dark styling. */
+.project:nth-child(1) .project-visual,
+.project:nth-child(3) .project-visual {
+  border-right-color: var(--white);
+  border-bottom-color: var(--white);
+}
+.project:nth-child(1) .project-category,
+.project:nth-child(1) .project-company,
+.project:nth-child(1) .project-role,
+.project:nth-child(3) .project-category,
+.project:nth-child(3) .project-company,
+.project:nth-child(3) .project-role {
+  color: var(--white);
+}
+.project:nth-child(1) .tag,
+.project:nth-child(3) .tag {
+  background: var(--white);
+  color: var(--black);
+}
+
+.project-visual {
+  padding: 2.5rem;
+  display: flex; flex-direction: column;
+  position: relative;
+  min-height: 280px;
+  border-right: 2px solid var(--black);
+  overflow: hidden;
+}
+
+.project-category {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 1.2rem;
+  display: inline-block;
+  font-weight: 600;
+  width: fit-content;
+  opacity: 0.75;
+}
+.project-company {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 2.8rem;
+  line-height: 0.95;
+  color: var(--black);
+  letter-spacing: -0.035em;
+  margin-bottom: 0.5rem;
+}
+.project-role {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: var(--black);
+  font-weight: 500;
+  opacity: 0.8;
+}
+.project-tags {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+  margin-top: 1.4rem;
+}
+.tag {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em;
+  color: var(--white);
+  background: var(--black);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+}
+
+.project-body {
+  padding: 2.5rem;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+
+.project-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--black);
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.025em;
+}
+.project-desc {
+  font-size: 0.98rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 1.8rem;
+  max-width: 560px;
+}
+
+.metrics {
+  display: flex;
+  gap: 0.6rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+.metric {
+  flex: 1;
+  min-width: 110px;
+  background: var(--paper);
+  border: 2px solid var(--black);
+  padding: 1rem 0.9rem;
+  text-align: center;
+  border-radius: 10px;
+}
+.metric-value {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  color: var(--black);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.03em;
+}
+.metric-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+.contrib-block { margin: 1.5rem 0 0.8rem; }
+.contrib-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+  text-transform: uppercase; color: var(--black);
+  margin-bottom: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  background: var(--lime);
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 2px solid var(--black);
+}
+.contrib-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.contrib-list li {
+  font-size: 0.92rem; color: var(--text);
+  padding-left: 1.4rem; position: relative; line-height: 1.6;
+}
+.contrib-list li::before {
+  content: '→';
+  position: absolute; left: 0; top: 0.1em;
+  color: var(--purple); font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+
+.project-links {
+  display: flex; gap: 0.6rem; flex-wrap: wrap;
+  margin-top: 1.5rem; padding-top: 1.5rem;
+  border-top: 2px solid var(--paper);
+}
+.btn {
+  font-family: 'Poppins', sans-serif;
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--black); text-decoration: none;
+  background: var(--bg);
+  border: 2px solid var(--black);
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.btn:hover {
+  background: var(--black); color: var(--lime);
+  transform: translateY(-2px);
+}
+.btn svg { width: 11px; height: 11px; }
+
+/* ── MARQUEE DIVIDER ── */
+.marquee {
+  background: var(--black);
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+  overflow: hidden;
+  padding: 1.3rem 0;
+  transform: rotate(-2deg);
+  margin: 2.5rem -2% 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+.marquee-track {
+  display: flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: marquee 28s linear infinite;
+  width: max-content;
+  align-items: center;
+}
+.marquee-track span {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.8vw, 2.8rem);
+  color: var(--lime);
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+}
+.marquee-track .dot {
+  color: var(--purple);
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem);
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── OUTRO (one-phrase footer) ── */
+.outro {
+  background: var(--orange);
+  color: var(--white);
+  padding: 6rem 2rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.outro-inner {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto;
+  text-align: center;
+  padding-bottom: 4rem;
+}
+.outro-phrase {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--white);
+  margin-bottom: 2.5rem;
+}
+.outro-phrase .highlight-phrase {
+  background: var(--purple);
+  color: var(--white);
+  padding: 0 0.2em;
+  border-radius: 12px;
+  display: inline-block;
+  transform: rotate(-2deg);
+}
+.outro-cta-group {
+  display: inline-flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.outro-cta {
+  font-family: 'Poppins', sans-serif;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 1.05rem; font-weight: 700;
+  color: var(--black); text-decoration: none;
+  background: var(--white);
+  border: 2px solid var(--black);
+  padding: 0.95rem 1.9rem;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.outro-cta:hover {
+  background: var(--black); color: var(--lime);
+  transform: translateY(-2px);
+}
+.outro-cta-ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+.outro-cta-ghost:hover {
+  background: var(--white); color: var(--black);
+}
+
+.outro-bottom-bar {
+  position: relative; z-index: 2;
+  max-width: 1320px; margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(255,255,255,0.25);
+  display: flex; justify-content: space-between;
+  align-items: center; flex-wrap: wrap; gap: 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  color: var(--white);
+  font-weight: 500;
+}
+.outro-bottom-bar a {
+  color: var(--white); text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+.outro-bottom-bar a:hover { opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .hero { padding: 1.8rem 1.2rem 1.5rem; min-height: calc(100svh - 130px); }
+  .project { grid-template-columns: 1fr; }
+  .project-visual {
+    min-height: auto; padding: 2rem;
+    border-right: none; border-bottom: 2px solid var(--black);
+  }
+  .project-body { padding: 2rem; }
+  .section { padding: 4rem 1.2rem 3rem; }
+  nav { padding: 1rem 1.2rem; flex-wrap: wrap; gap: 1rem; }
+  .nav-links { gap: 1rem; width: 100%; justify-content: space-between; font-size: 0.78rem; }
+  .outro { padding: 4rem 1.2rem 1.5rem; }
+  .marquee { margin: 2rem -3% 1rem; padding: 1rem 0; }
+  .marquee-track { gap: 1.8rem; animation-duration: 22s; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo-wrap">
+    <a class="logo" href="#">
+      <span class="logo-dot"></span>
+      Mica Dal Mas
+    </a>
+    <span class="role-pill">Product Manager</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.linkedin.com/in/micaeladalmas/" target="_blank">LinkedIn</a></li>
+    <li><a class="nav-cta" href="mailto:micadalmas@hotmail.com">Get in touch →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>
+    Building <span class="word-block">products</span> for<br>
+    <span class="word-purple">startups</span>, SMBs<br>
+    &amp; growing teams <span class="sparkle">✦</span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-bio">
+      8 years turning early ideas into <strong>scalable products</strong> — across BI, e-commerce, and marketplaces. I bring structure where it's needed and bridge business, design, and engineering to make practical, focused decisions that move things forward.
+    </p>
+  </div>
+</section>
+
+<!-- MARQUEE DIVIDER -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>ideas</span><span class="dot">✦</span>
+    <span>product</span><span class="dot">✦</span>
+    <span>collaboration</span><span class="dot">✦</span>
+    <span>strategy</span><span class="dot">✦</span>
+    <span>ideas</span><span class="dot">✦</span>
+    <span>product</span><span class="dot">✦</span>
+    <span>collaboration</span><span class="dot">✦</span>
+    <span>strategy</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="section-head">
+    <h2>Selected <span class="word-lime">work</span></h2>
+  </div>
+
+  <div class="projects">
+
+    <!-- 01 SERENA & LILY -->
+    <article class="project">
+      <div class="project-visual">
+        <span class="project-category">E-commerce</span>
+        <h3 class="project-company">Serena &amp; Lily</h3>
+        <p class="project-role">Product Consultant · 2024—Present</p>
+        <div class="project-tags">
+          <span class="tag">UX / Conversion</span>
+          <span class="tag">Discovery</span>
+          <span class="tag">Roadmapping</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <h4 class="project-title">Checkout redesign — from a 3-step flow to one seamless page.</h4>
+          <p class="project-desc">Serena &amp; Lily's checkout had friction baked into its structure. The challenge was redesigning it as a single-page experience without disrupting a live e-commerce operation — while aligning an engineering team that had no prior product roadmap or discovery practice.</p>
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value">+5%</span>
+              <span class="metric-label">Conversion</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">−30%</span>
+              <span class="metric-label">Cart abandon</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">1-page</span>
+              <span class="metric-label">From 3-step</span>
+            </div>
+          </div>
+          <div class="contrib-block">
+            <span class="contrib-title">What I did</span>
+            <ul class="contrib-list">
+              <li>Led end-to-end discovery and delivery of the checkout redesign</li>
+              <li>Introduced the account's first product roadmap and discovery practice</li>
+              <li>Aligned business goals with engineering capacity across a scaling team</li>
+              <li>Integrated marketing partners — RTB, Criteo, Facebook, Pinterest, Yotpo</li>
+              <li>Mentored 2 Product Owners as the team grew</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a class="btn" href="https://www.serenaandlily.com" target="_blank">
+            See it live
+            <svg viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 02 THEXPLACE -->
+    <article class="project">
+      <div class="project-visual">
+        <span class="project-category">Marketplace</span>
+        <h3 class="project-company">TheXPlace</h3>
+        <p class="project-role">Product Manager · 2021—2024</p>
+        <div class="project-tags">
+          <span class="tag">Payments</span>
+          <span class="tag">Community</span>
+          <span class="tag">0→1</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <h4 class="project-title">Contracting, payments &amp; events — the revenue engine of a game industry marketplace.</h4>
+          <p class="project-desc">TheXPlace was an early-stage startup building a fair-pay marketplace for game industry talent. There was no payment infrastructure, no contract workflow, and no community layer. I led discovery and delivery of the two features that defined the product's first revenue stream and retention loop.</p>
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value">#1</span>
+              <span class="metric-label">Revenue stream</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">+5–10%</span>
+              <span class="metric-label">Monthly growth</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">+5%</span>
+              <span class="metric-label">Retention lift</span>
+            </div>
+          </div>
+          <div class="contrib-block">
+            <span class="contrib-title">Contracting &amp; Payments</span>
+            <ul class="contrib-list">
+              <li>Designed an end-to-end contracting flow: auto-populated contracts, digital approval, and escrow-backed payments via Stripe</li>
+              <li>Enabled multiple engagement models — fractional, hourly, bank-of-hours — with weekly or one-time billing</li>
+              <li>Delivered the company's first revenue stream, supporting multi-currency transactions across global markets</li>
+            </ul>
+          </div>
+          <div class="contrib-block">
+            <span class="contrib-title">Events feature</span>
+            <ul class="contrib-list">
+              <li>Designed a community events portal — workshops, contests, game jams — open to all platform members</li>
+              <li>Drove 5–10% monthly growth and a 5% lift in user retention after launch</li>
+              <li>Partnered with CEO to define and execute the product roadmap end-to-end</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a class="btn" href="https://www.blog.thexplace.ai/earn-more-and-get-paid-with-contracting-and-payments/" target="_blank">
+            Contracting &amp; Payments launch
+            <svg viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn" href="https://www.blog.thexplace.ai/attend-your-next/" target="_blank">
+            Events launch
+            <svg viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 03 LOGYT -->
+    <article class="project">
+      <div class="project-visual">
+        <span class="project-category">BI &amp; Data</span>
+        <h3 class="project-company">LogytSud</h3>
+        <p class="project-role">PM &amp; Scrum Master · 2018—2023</p>
+        <div class="project-tags">
+          <span class="tag">BI Platform</span>
+          <span class="tag">Retail / FMCG</span>
+          <span class="tag">Re-branding</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div>
+          <h4 class="project-title">BI platform design &amp; re-branding — turning raw sales data into decisions for retail clients.</h4>
+          <div class="metrics">
+            <div class="metric">
+              <span class="metric-value">70→85%</span>
+              <span class="metric-label">Forecast accuracy</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">OKRs</span>
+              <span class="metric-label">Planning introduced</span>
+            </div>
+          </div>
+          <div class="contrib-block">
+            <span class="contrib-title">What I did</span>
+            <ul class="contrib-list">
+              <li>Designed and delivered TPR Distribuidores — a BI product with strong adoption across client distributor networks</li>
+              <li>Improved demand forecast accuracy from 70% to 85% through better data modeling and product iteration</li>
+            </ul>
+          </div>
+        </div>
+        <div class="project-links">
+          <a class="btn" href="https://logyt.com" target="_blank">
+            Visit Logyt
+            <svg viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- OUTRO (one-phrase footer) -->
+<section class="outro" id="contact">
+  <div class="outro-inner">
+    <h2 class="outro-phrase">Got an idea worth <span class="highlight-phrase">building</span>? Let's talk ✦</h2>
+    <div class="outro-cta-group">
+      <a class="outro-cta" href="mailto:micadalmas@hotmail.com">
+        micadalmas@hotmail.com
+        <svg viewBox="0 0 12 12" fill="none" width="12" height="12"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="outro-cta outro-cta-ghost" href="tel:+5491149396118">
+        +54 911 4939-6118
+        <svg viewBox="0 0 12 12" fill="none" width="12" height="12"><path d="M1 11L11 1M11 1H4M11 1V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="outro-bottom-bar">
+    <span>© 2026 · Mica Dal Mas</span>
+    <a href="https://www.linkedin.com/in/micaeladalmas/" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.project').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
